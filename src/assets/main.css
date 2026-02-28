@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    transition-property: color, background-color, border-color;
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+  }
+
+  body {
+    @apply bg-gray-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+}
+
+/* Deadline Pulse Animation */
+@keyframes deadline-pulse {
+  0%, 100% {
+    border-left-color: #ef4444;
+    box-shadow: -4px 0 8px -2px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    border-left-color: #dc2626;
+    box-shadow: -4px 0 16px -2px rgba(239, 68, 68, 0.6);
+  }
+}
+
+.deadline-pulse {
+  animation: deadline-pulse 2s ease-in-out infinite;
+}
+
+.deadline-glow-orange {
+  box-shadow: -4px 0 10px -2px rgba(251, 146, 60, 0.3);
+}
+
+/* Drag & Drop styles */
+.sortable-ghost {
+  @apply opacity-40 scale-95;
+}
+
+.sortable-chosen {
+  @apply shadow-xl scale-[1.02] rotate-1 z-50;
+}
+
+.sortable-drag {
+  @apply opacity-90 !cursor-grabbing;
+}
+
+.column-drag-over {
+  @apply ring-2 ring-blue-400/50 dark:ring-blue-500/40 bg-blue-50/50 dark:bg-blue-900/10;
+}
+
+/* Card transitions */
+.card-list-enter-active,
+.card-list-leave-active {
+  transition: all 0.3s ease;
+}
+
+.card-list-enter-from {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.96);
+}
+
+.card-list-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+
+.card-list-move {
+  transition: transform 0.3s ease;
+}
+
+/* Modal transitions */
+.modal-enter-active,
+.modal-leave-active {
+  transition: all 0.25s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .modal-content,
+.modal-leave-to .modal-content {
+  transform: scale(0.95) translateY(8px);
+}
+
+/* Dropdown transitions */
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: all 0.15s ease;
+}
+
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  transform: scale(0.95) translateY(-4px);
+}
+
+/* Fade transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Mobile tabs swipe area */
+.mobile-column-enter-active,
+.mobile-column-leave-active {
+  transition: all 0.25s ease;
+}
+
+.mobile-column-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.mobile-column-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
