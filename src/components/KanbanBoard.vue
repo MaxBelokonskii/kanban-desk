@@ -92,7 +92,7 @@ const colorTabMap: Record<string, string> = {
 
   <!-- Desktop / Tablet: Horizontal scroll -->
   <div v-else class="h-[calc(100vh-3.5rem)] overflow-x-auto overflow-y-hidden">
-    <div class="flex gap-5 p-5 h-full items-start min-w-max">
+    <div class="flex gap-5 p-5 h-full items-stretch min-w-max">
       <KanbanColumn
         v-for="col in board.columns"
         :key="col.id"
